@@ -136,69 +136,172 @@
 	    </div>
 	  </nav>
 	  <section id="home-section" class="hero">
-		  <div class="home-slider  owl-carousel">
-	       <div class="slider-item ">
-	      	<div class="overlay"></div>
-	         <div class="container">
-	          <div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end" data-scrollax-parent="true">
-	          	<div class="one-third js-fullheight order-md-last img" style="background-image:url(images/Image-2.png);">
-	          	 <div class="overlay"></div>
-	          	</div>
-		          <div class="one-forth d-flex  align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
-		          	<div class="text">
-		          		<span class="subheading">Hello!</span>
-			            <h1 class="mb-4 mt-3">I'm <span>Rudrack Dey</span></h1>
+  <div class="container">
+    <div class="row align-items-center hero-split-row">
+      
+      <!-- LEFT COLUMN: TEXT & TYPING ANIMATION -->
+      <div class="col-lg-6 hero-text-col ftco-animate">
+        <div class="text">
+          <span class="subheading">Hello!</span>
+          <h1 class="mb-4 mt-3">I'm <span>Rudrack Dey</span></h1>
 
-						<!-- Element to contain animated typing -->
-						<span id="typing-animation"></span>
+          <!-- Element to contain animated typing -->
+          <span id="typing-animation"></span>
 
-						<script>
+          <script>
+            const typingAnimationElement = document.getElementById('typing-animation');
+            const typingTexts = [
+              'Data Research Associate  ',
+              'Financial Research & Analytics',
+              'Power BI & SQL Developer',
+            ];
 
-						// Initialize the typing animation
-						const typingAnimationElement = document.getElementById('typing-animation');
+            function playTypingAnimation(text) {
+              for (let i = 0; i < text.length; i++) {
+                setTimeout(() => {
+                  typingAnimationElement.textContent += text[i];
+                }, i * 150);
+              }
 
-						// Create an array of typing text
-						const typingTexts = [
-						'Data Research Associate  ',
-						'Financial Research & Analytics',
-						'Power BI & SQL Developer',
-						];
+              setTimeout(() => {
+                typingAnimationElement.textContent = '';
+                playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
+              }, text.length * 150 + 1000);
+            }
 
-						// Create a function to display the typing animation for a given text
-						function playTypingAnimation(text) {
-						// Loop through each character and add it to the element
-						for (let i = 0; i < text.length; i++) {
-							setTimeout(() => {
-							typingAnimationElement.textContent += text[i];
-							}, i * 200); // Increase the delay to slow down the typing animation
-						}
+            playTypingAnimation(typingTexts[0]);
+          </script>
 
-						// Once the animation is complete, reset the text and start over
-						setTimeout(() => {
-							typingAnimationElement.textContent = '';
-							playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
-						}, text.length * 200);
-						}
+          <br><br>
+          <h2 class="mb-4">Data Research Associate</h2>
+          <p><a href="https://github.com/Ro6in23" class="btn btn-primary py-3 px-4">Github</a></p>
+        </div>
+      </div>
 
-						// Start the typing animation loop
-						playTypingAnimation(typingTexts[0]);
+      <!-- RIGHT COLUMN: LIVE DATA ANALYTICS VISUALIZATION -->
+      <div class="col-lg-6 ftco-animate">
+        <div class="viz-hero-container">
+          <div class="analytics-card">
+            
+            <!-- Top Header -->
+            <div class="card-top-bar">
+              <div class="live-badge">
+                <span class="pulse-dot"></span>
+                <span>BI Analytics Engine</span>
+              </div>
+              <button class="query-btn" onclick="updateDashboardData()">↻ Refresh Query</button>
+            </div>
 
-						</script>
+            <!-- KPI Metrics -->
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label">Accuracy</div>
+                <div class="kpi-value" id="kpi-acc">99.4%</div>
+                <div class="kpi-trend">▲ +1.2%</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">ALPHA REV</div>
+                <div class="kpi-value" id="kpi-rev">$2.4M</div>
+                <div class="kpi-trend">▲ +18.5%</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Efficiency</div>
+                <div class="kpi-value" id="kpi-eff">+40%</div>
+                <div class="kpi-trend">▲ Automated</div>
+              </div>
+            </div>
 
-						<br>
-						<br>
-			            <h2>Data Research Associate</h2>
-						<!-- <h2 class="d-flex" style="margin-bottom: 0">With over 5 years of experience</h2> -->
-						<!-- <br> -->
-			            <p><a href="https://github.com/Ro6in23" class="btn btn-primary py-3 px-4">Github</a>
-							<!-- <a href="https://github.com/rishabhnmishra" class="btn btn-white btn-outline-white py-3 px-4">My works</a></p> -->
-		            </div>
-		          </div>
-	        	</div>
-	        </div>
-	      </div>
-		</div>
-    </section>
+            <!-- Animated Bar & Line Chart -->
+            <div class="chart-area">
+              <svg class="trend-svg" viewBox="0 0 400 140" preserveAspectRatio="none">
+                <path id="viz-trend-path" class="trend-line" d="M 30 110 L 95 85 L 165 95 L 235 50 L 305 60 L 370 20" />
+              </svg>
+
+              <div class="bar-group">
+                <div class="viz-bar" id="bar-1" style="height: 35%;"></div>
+                <span class="bar-label">Q1</span>
+              </div>
+              <div class="bar-group">
+                <div class="viz-bar" id="bar-2" style="height: 55%;"></div>
+                <span class="bar-label">Q2</span>
+              </div>
+              <div class="bar-group">
+                <div class="viz-bar" id="bar-3" style="height: 45%;"></div>
+                <span class="bar-label">Q3</span>
+              </div>
+              <div class="bar-group">
+                <div class="viz-bar" id="bar-4" style="height: 75%;"></div>
+                <span class="bar-label">Q4</span>
+              </div>
+              <div class="bar-group">
+                <div class="viz-bar" id="bar-5" style="height: 65%;"></div>
+                <span class="bar-label">Q5</span>
+              </div>
+              <div class="bar-group">
+                <div class="viz-bar" id="bar-6" style="height: 92%;"></div>
+                <span class="bar-label">Forecast</span>
+              </div>
+            </div>
+
+            <!-- Live SQL Query Ticker -->
+            <div class="sql-terminal" id="sql-ticker">
+              <span class="sql-keyword">SELECT</span> ticker, <span class="sql-keyword">AVG</span>(target_price) <span class="sql-keyword">FROM</span> equity_ratings <span class="sql-keyword">GROUP BY</span> 1;
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const datasets = [
+      {
+        acc: "99.4%", rev: "$2.4M", eff: "+40%",
+        bars: [35, 55, 45, 75, 65, 92],
+        path: "M 30 110 L 95 85 L 165 95 L 235 50 L 305 60 L 370 20",
+        sql: '<span class="sql-keyword">SELECT</span> ticker, <span class="sql-keyword">AVG</span>(target_price) <span class="sql-keyword">FROM</span> equity_ratings <span class="sql-keyword">GROUP BY</span> 1;'
+      },
+      {
+        acc: "99.8%", rev: "$3.1M", eff: "+52%",
+        bars: [50, 40, 70, 60, 85, 96],
+        path: "M 30 90 L 95 100 L 165 60 L 235 70 L 305 35 L 370 15",
+        sql: '<span class="sql-keyword">WITH</span> cte <span class="sql-keyword">AS</span> (<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> sales_metrics <span class="sql-keyword">WHERE</span> yoy > 15%)...'
+      },
+      {
+        acc: "99.6%", rev: "$1.9M", eff: "+45%",
+        bars: [25, 48, 68, 58, 80, 88],
+        path: "M 30 120 L 95 95 L 165 65 L 235 75 L 305 40 L 370 25",
+        sql: '<span class="sql-keyword">EVALUATE SUMMARIZECOLUMNS</span>(\'Brokerage\'[Firm], "Alpha", [Net_Growth])'
+      }
+    ];
+
+    let currentSet = 0;
+
+    function updateDashboardData() {
+      currentSet = (currentSet + 1) % datasets.length;
+      const data = datasets[currentSet];
+
+      document.getElementById('kpi-acc').textContent = data.acc;
+      document.getElementById('kpi-rev').textContent = data.rev;
+      document.getElementById('kpi-eff').textContent = data.eff;
+      document.getElementById('sql-ticker').innerHTML = data.sql;
+
+      data.bars.forEach((height, idx) => {
+        document.getElementById(`bar-${idx + 1}`).style.height = height + '%';
+      });
+
+      const pathEl = document.getElementById('viz-trend-path');
+      pathEl.style.animation = 'none';
+      pathEl.offsetHeight; /* trigger reflow */
+      pathEl.setAttribute('d', data.path);
+      pathEl.style.animation = 'drawLine 1.5s ease forwards';
+    }
+
+    setInterval(updateDashboardData, 5000);
+  </script>
+</section>
 
 
 
